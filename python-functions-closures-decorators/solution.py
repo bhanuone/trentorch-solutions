@@ -10,9 +10,9 @@ def make_multiplier(factor):
         double = make_multiplier(2)
         double(7) -> 14
     """
-    def multiplier(x):
-        return factor * x
-    return multiplier
+    def multiply(n):
+        return factor * n
+    return multiply
 
 
 def make_prefixer(prefix: str):
@@ -27,9 +27,9 @@ def make_prefixer(prefix: str):
         error = make_prefixer("ERROR: ")
         error("disk full") -> "ERROR: disk full"
     """
-    def prefixer(s):
-        return f"{prefix}{s}"
-    return prefixer
+    def add_prefix(s: str):
+        return prefix + s
+    return add_prefix
 
 
 def make_counter(start: int):
@@ -49,11 +49,12 @@ def make_counter(start: int):
         counter() -> 12
     """
     count = start
-    def counter():
+
+    def next_count():
         nonlocal count
         count += 1
         return count
-    return counter
+    return next_count
 
 
 def add_call_count(function):
@@ -78,11 +79,10 @@ def add_call_count(function):
         wrapped(4, 5) -> 9
         wrapped.calls -> 2
     """
-    
     def wrapper(*args, **kwargs):
         wrapper.calls += 1
-        result = function(*args, **kwargs)
-        return result
+        return function(*args, **kwargs)
+
     wrapper.calls = 0
     return wrapper
 
@@ -103,7 +103,6 @@ def run_with_message(function, message: str, *args, **kwargs):
     return function(*args, **kwargs)
 
 
-
 def decorate_result(function, prefix: str):
     """
     Return a wrapper around a function that accepts one argument.
@@ -119,5 +118,5 @@ def decorate_result(function, prefix: str):
     """
     def wrapper(x):
         result = function(x)
-        return f"{prefix}{result}"
+        return prefix + x
     return wrapper
