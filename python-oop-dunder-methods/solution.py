@@ -28,8 +28,7 @@ class Vec:
         self.data = list(components)
 
     def __repr__(self):
-        s = ", ".join(repr(c) for c in self.data)
-        return f"Vec({s})"
+        return f"Vec({', '.join([repr(value) for value in self.data])})"
 
     def __eq__(self, other):
         if not isinstance(other, Vec):
