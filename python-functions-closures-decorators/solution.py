@@ -10,8 +10,8 @@ def make_multiplier(factor):
         double = make_multiplier(2)
         double(7) -> 14
     """
-    def multiply(n):
-        return factor * n
+    def multiply(x):
+        return factor * x
     return multiply
 
 
@@ -27,9 +27,9 @@ def make_prefixer(prefix: str):
         error = make_prefixer("ERROR: ")
         error("disk full") -> "ERROR: disk full"
     """
-    def add_prefix(s: str):
-        return prefix + s
-    return add_prefix
+    def prefixer(x):
+        return prefix + x
+    return prefixer
 
 
 def make_counter(start: int):
@@ -49,7 +49,6 @@ def make_counter(start: int):
         counter() -> 12
     """
     count = start
-
     def next_count():
         nonlocal count
         count += 1
@@ -81,8 +80,8 @@ def add_call_count(function):
     """
     def wrapper(*args, **kwargs):
         wrapper.calls += 1
-        return function(*args, **kwargs)
-
+        result = function(*args, **kwargs)
+        return result
     wrapper.calls = 0
     return wrapper
 
@@ -117,6 +116,5 @@ def decorate_result(function, prefix: str):
         wrapped("Ada") -> "Name: Ada"
     """
     def wrapper(x):
-        result = function(x)
-        return prefix + x
+        return prefix + function(x)
     return wrapper
