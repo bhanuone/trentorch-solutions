@@ -23,10 +23,7 @@ def contains_all(values, candidates) -> bool:
         contains_all([1, 2, 3, 4], [2, 4]) -> True
         contains_all([1, 2, 3], [2, 5]) -> False
     """
-    for candidate in candidates:
-        if candidate not in values:
-            return False
-    return True
+    return set(candidates).issubset(set(values))
 
 
 def unique_count(values) -> int:
@@ -50,8 +47,8 @@ def add_values(values, additions) -> set:
         add_values({1, 2}, [2, 3, 4]) -> {1, 2, 3, 4}
     """
     s = set(values)
-    for i in additions:
-        s.add(i)
+    for a in additions:
+        s.add(a)
     return s
 
 
