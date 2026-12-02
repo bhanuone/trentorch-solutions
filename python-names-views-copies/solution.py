@@ -31,22 +31,25 @@ class View:
 
     def __init__(self, buffer, indices=None):
         self.buffer = buffer
-        self.indices = indices if indices is not None else range(len(buffer))
+        # self.indices = indices if indices is not None else range(len(buffer))
+        if indices is None:
+            self.indices = range(len(buffer))
+        else:
+            self.indices = indices
 
     def __len__(self):
         return len(self.indices)
 
     def __getitem__(self, key):
-        if type(key).__name__ == 'int':
-            return self.buffer[self.indices[key]]
-        if type(key).__name__ == 'slice':
+        if isinstance(key, slice):
             return View(self.buffer, self.indices[key])
+        return self.buffer[self.indices[key]]
 
     def __setitem__(self, key, value):
         self.buffer[self.indices[key]] = value
 
     def to_list(self):
-        return [self.buffer[i] for i in self.indices]
+        return [self.buffer[index] for index in self.indices]
 
 
 def shares_buffer(a, b) -> bool:
@@ -65,11 +68,12 @@ def scale_in_place(view, k) -> None:
     nothing.
     """
     for i in range(len(view)):
-        view[i] = view[i] * k
+        view[i] = k * view[i]
+
 
 def scaled_copy(view, k) -> list:
     """
     Return a NEW list of every value `view` exposes multiplied by
     `k`. The buffer must not change.
     """
-    return [x * k for x in view.to_list()]
+    return [ i * k for i in view.to_list() ]
