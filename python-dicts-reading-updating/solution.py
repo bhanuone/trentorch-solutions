@@ -7,8 +7,9 @@ def word_frequencies(text: str) -> dict:
 
     Example: word_frequencies("a b a") -> {"a": 2, "b": 1}
     """
+    words = text.split()
     d = {}
-    for word in text.split():
+    for word in words:
         d[word] = d.get(word, 0) + 1
     return d
 
@@ -27,10 +28,7 @@ def increment(d: dict, key, amount: int) -> None:
     place. If `key` is not present, store `amount` under it.
     Return nothing.
     """
-    if key in d:
-        d[key] += amount
-    else:
-        d[key] = amount
+    d[key] = d.get(key, 0) + amount
 
 
 def dict_from_two_lists(keys: list, values: list) -> dict:
@@ -55,7 +53,9 @@ def merge_prefer_second(a: dict, b: dict) -> dict:
     is used. Neither `a` nor `b` may be modified. Build the
     result by copying `a` with dict(a) and then calling update().
     """
-    return a | b
+    res = dict(a)
+    res.update(b)
+    return res
 
 
 def merge_counts(a: dict, b: dict) -> dict:
@@ -68,11 +68,8 @@ def merge_counts(a: dict, b: dict) -> dict:
     Example: merge_counts({"x": 1, "y": 2}, {"y": 3, "z": 4})
              -> {"x": 1, "y": 5, "z": 4}
     """
-    keys = a.keys() | b.keys()
-    d = {}
-    for key in keys:
-        d[key] = a.get(key, 0) + b.get(key, 0)
-    return d
+    keys = set(a.keys()) | set(b.keys())
+    return dict([key, a.get(key, 0) + b.get(key, 0)] for key in keys)
         
 
 
@@ -89,7 +86,7 @@ def group_by_first_letter(words: list) -> dict:
     """
     groups = {}
     for word in words:
-        if len(word) > 0:
+        if word != "":
             groups.setdefault(word[0].lower(), []).append(word)
     return groups
 
@@ -100,8 +97,8 @@ def add_defaults(config: dict, defaults: dict) -> None:
     key is not already in `config`. Existing keys keep their
     values. Use setdefault(). Return nothing.
     """
-    for key, value in defaults.items():
-        config.setdefault(key, value)
+    for k, v in defaults.items():
+        config.setdefault(k, v)
 
 
 def remove_keys(d: dict, keys: list) -> int:
@@ -128,9 +125,8 @@ def take_last(d: dict):
     and return it as a (key, value) tuple. If `d` is empty,
     return None and leave `d` unchanged. Use popitem().
     """
-    if len(d) == 0:
-        return None
-    return d.popitem()
+    if len(d) > 0:
+        return d.popitem()
 
 
 def remove_and_return(d: dict, key, default):
@@ -147,6 +143,6 @@ def clear_and_report(d: dict) -> int:
     Remove every entry from `d` in place and return how many
     entries there were before clearing.
     """
-    entries = len(d)
+    n = len(d)
     d.clear()
-    return entries
+    return n
