@@ -29,7 +29,6 @@ def parse_pair(text: str):
     except:
         return None
 
-
 def run_steps(log: list, fail: bool) -> None:
     """
     Record which blocks run, in order, by appending strings to
@@ -67,6 +66,7 @@ def count_convertible(items: list) -> int:
         except (ValueError, TypeError):
             count -= 1
     return count
+            
 
 
 def cleanup_return(log: list, flag: bool) -> str:
