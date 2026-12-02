@@ -63,4 +63,4 @@ def relationship(a: set, b: set) -> tuple:
         relationship({1, 2}, {1, 2, 3})
         -> (True, False, False)
     """
-    return (a.issubset(b), a.issuperset(b), a.isdisjoint(b))
+    return a.issubset(b), a.issuperset(b), a.isdisjoint(b)
