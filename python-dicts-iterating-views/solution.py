@@ -18,7 +18,6 @@ def keys_with_max_value(d: dict) -> list:
     if len(d) == 0:
         return []
     mx = max(d.values())
-    result = []
     return [key for key, value in d.items() if value == mx]
 
 
@@ -28,7 +27,7 @@ def remove_where_value_below(d: dict, threshold: int) -> None:
     `threshold`. Do not trigger a "changed size during
     iteration" error. Return nothing.
     """
-    for key in list(d.keys()):
+    for key in list(d):
         if d[key] < threshold:
             del d[key]
 
@@ -48,5 +47,6 @@ def items_by_value_desc(d: dict) -> list:
     sorted(d.items()), then sorted(..., key=value_of,
     reverse=True). `d` must not be modified.
     """
-    d_sorted = dict(sorted(d.items()))
-    return sorted(d_sorted.items(), key=value_of, reverse=True)
+    d = sorted(d.items())
+    d = sorted(d, key=value_of, reverse=True)
+    return d
