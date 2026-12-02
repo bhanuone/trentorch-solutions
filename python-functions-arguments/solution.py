@@ -24,7 +24,7 @@ def configure_model(name, dimensions, metric):
         configure_model("db", 128, "cosine")
         -> {"name": "db", "dimensions": 128, "metric": "cosine"}
     """
-    return { "name": name, "dimensions": dimensions, "metric": metric }
+    return {"name": name, "dimensions": dimensions, "metric": metric}
 
 
 def format_record(identifier, value, label):
@@ -67,7 +67,7 @@ def make_label(value, prefix="item"):
         make_label(7) -> "item:7"
         make_label(7, "id") -> "id:7"
     """
-    return f"{prefix}:{value}"
+    return f'{prefix}:{value}'
 
 
 def append_value(value, items=None):
@@ -129,7 +129,7 @@ def collect_types(*values):
         collect_types(1, "x", 2.5)
         -> (int, str, float)
     """
-    return tuple([type(x) for x in values])
+    return tuple(map(type, values))
 
 
 def build_options(**options):
@@ -141,7 +141,7 @@ def build_options(**options):
         build_options(debug=True, retries=3)
         -> {"debug": True, "retries": 3}
     """
-    return options
+    return dict(options)
 
 
 def summarize(required, *values, **options):
@@ -163,7 +163,7 @@ def summarize(required, *values, **options):
             "options": {"debug": True}
         }
     """
-    return { "required": required, "values": values, "options": options }
+    return { "required": required, "values": tuple(values), "options": options }
 
 
 def call_with_options(function, args, options):
