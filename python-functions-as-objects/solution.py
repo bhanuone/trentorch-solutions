@@ -67,8 +67,7 @@ def apply_twice(function, value):
         def add_one(x): return x + 1
         apply_twice(add_one, 5) -> 7
     """
-    f = function
-    return f(f(value))
+    return function(function(value))
 
 
 def apply_n_times(function, value, count: int):
@@ -83,10 +82,9 @@ def apply_n_times(function, value, count: int):
         def double(x): return x * 2
         apply_n_times(double, 3, 3) -> 24
     """
-    result = value
     for i in range(count):
-        result = function(result)
-    return result
+        value = function(value)
+    return value
 
 
 def transform_all(values: list, function) -> list:
@@ -99,7 +97,7 @@ def transform_all(values: list, function) -> list:
     Example:
         transform_all([1, -2, 3], abs) -> [1, 2, 3]
     """
-    return list(map(function, values))
+    return [function(value) for value in values]
 
 
 def make_square_function():
@@ -111,7 +109,7 @@ def make_square_function():
         square = make_square_function()
         square(6) -> 36
     """
-    return lambda x: x ** 2
+    return lambda x: x * x
 
 
 def make_offset_function(offset):
@@ -141,4 +139,4 @@ def apply_lambda(values: list, function) -> list:
         apply_lambda([1, 2, 3], lambda x: x * 2)
         -> [2, 4, 6]
     """
-    return list(map(function, values))
+    return [function(value) for value in values]
