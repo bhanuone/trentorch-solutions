@@ -19,7 +19,7 @@ class Shape:
         return 0.0
 
     def describe(self):
-        return f"{type(self).__name__} with area {self.area():.2f}"
+        return f'{type(self).__name__} with area {self.area():.2f}'
 
 
 class Circle(Shape):
@@ -58,7 +58,8 @@ class Square(Rectangle):
     """
 
     def __init__(self, side):
-        super().__init__(side, side)
+        self.width = side
+        self.height = side
 
 
 def total_area(shapes: list) -> float:
@@ -66,7 +67,7 @@ def total_area(shapes: list) -> float:
     Return the sum of area() over every shape in `shapes`
     (any mix of the classes above). An empty list gives 0.0.
     """
-    return sum(shape.area() for shape in shapes)
+    return sum(s.area() for s in shapes)
 
 
 def total_length(containers: list) -> int:
@@ -101,8 +102,7 @@ class Countdown:
     def __getitem__(self, index):
         if 0 <= index and index < self.start:
             return self.start - index
-        else:
-            raise IndexError
+        raise IndexError
 
 
 def describe_capabilities(obj) -> list:
@@ -117,18 +117,9 @@ def describe_capabilities(obj) -> list:
     Example: describe_capabilities(5)       -> ["add"]
              describe_capabilities([1, 2])  -> ["add", "index", "iter", "len"]
     """
-    lst = []
-    if hasattr(obj, "__add__"):
-        lst.append("add")
-    if hasattr(obj, "__call__"):
-        lst.append("call")
-    if hasattr(obj, "__getitem__"):
-        lst.append("index")
-    if hasattr(obj, "__iter__"):
-        lst.append("iter")
-    if hasattr(obj, "__len__"):
-        lst.append("len")
-    return lst
+    d = {'__add__': 'add', '__call__': 'call', '__getitem__': 'index', '__iter__': 'iter', '__len__': 'len'}
+    return [v for k, v in d.items() if hasattr(obj, k)]
+        
 
 
 def first_or_none(obj):
@@ -151,5 +142,5 @@ def add_all(items: list, start):
     returns `start` unchanged.
     """
     for item in items:
-        start = start + item
+        start += item
     return start
