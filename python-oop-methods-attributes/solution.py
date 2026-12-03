@@ -7,7 +7,7 @@ class Accumulator:
 
     add(self, x):
         Add `x` to self.total, then return `self` (so calls can
-       be chained).
+        be chained).
 
     value(self):
         Return the current total.
@@ -52,9 +52,7 @@ def chain_adds(acc, numbers: list):
     """
     for number in numbers:
         acc.add(number)
-
     return acc
-
 
 class Tracker:
     """
@@ -67,12 +65,10 @@ class Tracker:
         class attribute Tracker.count by 1 (assign through the
         class, not through self).
     """
-    count = 1
-
+    count = 0
     def __init__(self, label):
         self.label = label
-        Tracker.count += 1
-        
+        Tracker.count = Tracker.count + 1
 
 
 def where_is_attribute(obj, attr: str) -> str:
@@ -86,10 +82,9 @@ def where_is_attribute(obj, attr: str) -> str:
     """
     if attr in obj.__dict__:
         return "instance"
-    elif hasattr(obj, attr):
+    if hasattr(type(obj), attr):
         return "class"
-    else:
-        return "missing"
+    return "missing"
 
 
 def shadow_count(tracker, value: int) -> None:
