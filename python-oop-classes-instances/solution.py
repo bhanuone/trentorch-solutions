@@ -64,10 +64,7 @@ class Account:
     def __init__(self, owner, balance=0, history=None):
         self.owner = owner
         self.balance = balance
-        if history is None:
-            self.history = []
-        else:
-            self.history = list(history)
+        self.history = [] if history is None else list(history)
 
 
 def make_rectangle(width, height):
