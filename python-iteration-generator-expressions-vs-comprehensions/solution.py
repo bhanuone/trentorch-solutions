@@ -9,7 +9,7 @@ def eager_double(values) -> list:
     Example:
         eager_double([1, 2, 3]) -> [2, 4, 6]
     """
-    return [v * 2 for v in values]
+    return [value * 2 for value in values]
 
 
 def lazy_double(values):
@@ -23,7 +23,7 @@ def lazy_double(values):
         result = lazy_double([1, 2, 3])
         list(result) -> [2, 4, 6]
     """
-    return (v * 2 for v in values)
+    return (value * 2 for value in values)
 
 
 def lazy_positive(values):
@@ -36,4 +36,4 @@ def lazy_positive(values):
     Example:
         list(lazy_positive([-2, 3, 0, 5])) -> [3, 5]
     """
-    return (v for v in values if v > 0)
+    return(value for value in values if value > 0)
