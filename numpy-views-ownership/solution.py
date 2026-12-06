@@ -28,7 +28,7 @@ def find_ultimate_owner(arr: np.ndarray) -> np.ndarray:
     that owns its own data (.base is None), and return that
     array. If `arr` already owns its data, return `arr` itself.
     """
-    source = arr
-    while source.base is not None:
-        source = source.base
-    return source
+    src = arr
+    while src.base is not None:
+        src = src.base
+    return src
