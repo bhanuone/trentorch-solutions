@@ -1,5 +1,4 @@
 from contextlib import contextmanager
-
 class Recorder:
     """
     A context manager that records events in a list.
@@ -69,9 +68,9 @@ def temporary_value(settings: dict, key, value):
     `settings` before the block starts. Yield nothing useful (a
     bare `yield`).
     """
-    old = settings[key]
-    settings[key] = value
     try:
+        old = settings[key]
+        settings[key] = value
         yield
     finally:
         settings[key] = old
