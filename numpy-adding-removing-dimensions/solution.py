@@ -25,7 +25,6 @@ def add_dimension_at(arr: np.ndarray, axis: int) -> np.ndarray:
     return np.expand_dims(arr, axis=axis)
 
 
-
 def remove_all_singleton_dims(arr: np.ndarray) -> np.ndarray:
     """
     Return `arr` with every dimension of size 1 removed, using
