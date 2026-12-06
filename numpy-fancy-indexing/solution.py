@@ -17,7 +17,7 @@ def select_paired_2d(arr: np.ndarray, rows: list, cols: list) -> np.ndarray:
     arr[rows[i], cols[i]] for each position i, using fancy
     indexing (not a loop).
     """
-    return arr[np.array(rows), np.array(cols)]
+    return arr[rows, cols]
 
 
 def fancy_index_is_copy(arr: np.ndarray, indices: list) -> dict:
@@ -32,9 +32,9 @@ def fancy_index_is_copy(arr: np.ndarray, indices: list) -> dict:
                                   changed by the mutation above>
       }
     """
-    selected =  arr[indices]
+    selected = arr[indices]
     selected[0] = -1
     return {
         "selected": selected,
-        "original_unaffected": bool(arr[indices[0]] != 1)
+        "original_unaffected": bool(arr[indices[0]] != -1)
     }
