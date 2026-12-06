@@ -27,7 +27,6 @@ def zero_out_negatives(arr: np.ndarray) -> None:
     """
     arr[arr < 0] = 0
 
-
 def find_indices_above(arr: np.ndarray, threshold: float) -> np.ndarray:
     """
     Return a 1D array of the indices in `arr` where the value is
